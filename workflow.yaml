@@ -1,0 +1,13 @@
+type: graph
+
+tools:
+  - nodejs/node@v22.21.1
+  - rclone/rclone@v1.74.1
+
+steps:
+  - id: run
+    run: node ./scripts/run-rclone.mjs
+    stdout:
+      outputs:
+        decode: json
+

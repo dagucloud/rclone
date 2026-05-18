@@ -1,0 +1,13 @@
+type: graph
+
+steps:
+  - id: copy_local_files
+    action: rclone@v1
+    with:
+      command: copy
+      source: ./data/input
+      destination: ./data/output
+      dryRun: true
+      extraArgs:
+        - --create-empty-src-dirs
+

@@ -1,0 +1,149 @@
+apiVersion: v1alpha1
+name: rclone
+dag: workflow.yaml
+inputs:
+  type: object
+  additionalProperties: false
+  required: [command]
+  properties:
+    command:
+      type: string
+      enum:
+        - copy
+        - copyto
+        - sync
+        - move
+        - moveto
+        - check
+        - ls
+        - lsf
+        - lsd
+        - tree
+        - size
+        - about
+        - mkdir
+        - rmdir
+        - delete
+        - purge
+        - cat
+      description: rclone command to run.
+    source:
+      type: string
+      minLength: 1
+      description: Source path or remote, required by commands that read from a path.
+    destination:
+      type: string
+      minLength: 1
+      description: Destination path or remote, required by two-path commands.
+    configPath:
+      type: string
+      minLength: 1
+      description: Optional path passed with --config.
+    workdir:
+      type: string
+      minLength: 1
+      description: Optional directory to cd into before running rclone.
+    dryRun:
+      type: boolean
+      default: false
+      description: Add --dry-run.
+    allowDestructive:
+      type: boolean
+      default: false
+      description: Required for destructive commands unless dryRun is true.
+    checksum:
+      type: boolean
+      default: false
+      description: Add --checksum.
+    fastList:
+      type: boolean
+      default: false
+      description: Add --fast-list.
+    verbose:
+      type: boolean
+      default: false
+      description: Add -v.
+    stats:
+      type: string
+      minLength: 1
+      description: Optional value for --stats, such as 30s or 0.
+    logLevel:
+      type: string
+      enum: [DEBUG, INFO, NOTICE, ERROR]
+      description: Optional value for --log-level.
+    transfers:
+      type: integer
+      minimum: 1
+      description: Optional value for --transfers.
+    checkers:
+      type: integer
+      minimum: 1
+      description: Optional value for --checkers.
+    include:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      description: Repeated --include patterns.
+    exclude:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      description: Repeated --exclude patterns.
+    filter:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      description: Repeated --filter rules.
+    extraArgs:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      description: Additional rclone flags passed after the command and before paths.
+    env:
+      type: object
+      additionalProperties:
+        type: string
+      description: Extra environment variables exposed to rclone.
+    maxOutputBytes:
+      type: integer
+      minimum: 1024
+      maximum: 10485760
+      default: 1048576
+      description: Maximum stdout and stderr bytes captured into action outputs.
+outputs:
+  type: object
+  additionalProperties: false
+  required:
+    - ok
+    - command
+    - stdout
+    - stderr
+    - stdoutTruncated
+    - stderrTruncated
+    - durationMs
+    - exitCode
+  properties:
+    ok:
+      type: boolean
+    command:
+      type: string
+    stdout:
+      type: string
+    stderr:
+      type: string
+    stdoutTruncated:
+      type: boolean
+    stderrTruncated:
+      type: boolean
+    durationMs:
+      type: integer
+      minimum: 0
+    exitCode:
+      type: integer
+    error:
+      type: string
+
